@@ -1,4 +1,152 @@
-1. Perbedaan Variance RM SPL bulan Januari 2026 di File 2026 01 - GP Plant KSNI tertera 3,17% sedangkan di Variance YTD jika RMCost dibandingkan dengan standar RMCost didapat variance 10,38% adalah karena di hitungan GP Plant KSNI 3,17% tersebut selisih antara Standar RMCost Terhadap In Net Value, sedangkan 10,38% adalah selisih antara variance RMCost Actual Vs RMCost Standar.
-2. OMC Bulan Januari 2026 lebih sedikit karena tidak ada GI Pemakaian Ribbon.
-3. RMCost Bulan Januari 2026 lebih hemat karena GI Pemakaian berdasarkan pemakaian SFG (Cream) yang di proporsi, Namun karena ada issue di stock pada bulan februari menggunakan per conching Kembali.
-4. Harga Material RM di bulan Januari 2026 relative lebih murah di banding bulan Februari dan Maret 2026
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OEM Dashboard — Nabati Group</title>
+  <style>
+    :root {
+      --bg-main: #0f141d;
+      --bg-card: #171f2c;
+      --bg-bar: #1d2738;
+      --border: #28354b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: "Segoe UI", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: var(--bg-bar);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      background-color: #243147;
+      border-color: var(--accent);
+    }
+
+    main {
+      flex: 1;
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .frame-box {
+      flex: 1;
+      min-height: 78vh;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 78vh;
+      border: 0;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>OEM Dashboard — Operation Equipment Manufacture</h1>
+      <p>Nabati Group • Surabaya / OEM SPL</p>
+    </div>
+    <div class="controls">
+      <button type="button" id="btnReload">Reload View</button>
+      <button type="button" id="btnFullscreen">Fullscreen</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="frame-box" id="frameBox">
+      <iframe
+        id="pbiFrame"
+        title="OEM Dashboard"
+        src="https://app.powerbi.com/view?r=eyJrIjoiZjExMGI5YWItNTVjNS00MmY1LTg5ZTMtZjcwMmI4NDk0YjMzIiwidCI6ImQ3NDIxMTBmLTI2YjctNGIwNS05Y2ZlLTE5Nzg2YWQ0NzMzZCJ9&pageName=e9ded4297a6e92062790"
+        allowFullScreen="true">
+      </iframe>
+    </div>
+  </main>
+
+  <script>
+    const iframe = document.getElementById("pbiFrame");
+    const frameBox = document.getElementById("frameBox");
+    const btnReload = document.getElementById("btnReload");
+    const btnFullscreen = document.getElementById("btnFullscreen");
+
+    btnReload.addEventListener("click", () => {
+      iframe.src = iframe.src;
+    });
+
+    btnFullscreen.addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await frameBox.requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (err) {
+        console.error("Fullscreen gagal:", err);
+      }
+    });
+  </script>
+</body>
+</html>
