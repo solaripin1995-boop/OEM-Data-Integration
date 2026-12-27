@@ -120,33 +120,6 @@
       <iframe
         id="pbiFrame"
         title="OEM Dashboard"
-        src="https://app.powerbi.com/view?r=eyJrIjoiZjExMGI5YWItNTVjNS00MmY1LTg5ZTMtZjcwMmI4NDk0YjMzIiwidCI6ImQ3NDIxMTBmLTI2YjctNGIwNS05Y2ZlLTE5Nzg2YWQ0NzMzZCJ9&pageName=e9ded4297a6e92062790"
+        src="https://app.powerbi.com/view?r=eyJrIjoiZjExMGI5YWItNTVjNS00MmY1LTg5ZTMtZjcwMmI4NDk0YjMzIiwidCI6ImQ3NDIxMTBmLTI2YjctNGIwNS05Y2ZlLTE5Nzg2YWQ0NzMzZCJ9"
         allowFullScreen="true">
       </iframe>
-    </div>
-  </main>
-
-  <script>
-    const iframe = document.getElementById("pbiFrame");
-    const frameBox = document.getElementById("frameBox");
-    const btnReload = document.getElementById("btnReload");
-    const btnFullscreen = document.getElementById("btnFullscreen");
-
-    btnReload.addEventListener("click", () => {
-      iframe.src = iframe.src;
-    });
-
-    btnFullscreen.addEventListener("click", async () => {
-      try {
-        if (!document.fullscreenElement) {
-          await frameBox.requestFullscreen();
-        } else {
-          await document.exitFullscreen();
-        }
-      } catch (err) {
-        console.error("Fullscreen gagal:", err);
-      }
-    });
-  </script>
-</body>
-</html>
